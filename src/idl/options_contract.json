@@ -1,0 +1,1941 @@
+{
+  "address": "DQ2X78nK3yCxbtop5kTfzUf8PpFgagBJmdR12Nzx74qT",
+  "metadata": {
+    "name": "options_contract",
+    "version": "0.1.0",
+    "spec": "0.1.0",
+    "description": "Created with Anchor"
+  },
+  "instructions": [
+    {
+      "name": "buy_options",
+      "discriminator": [
+        201,
+        113,
+        228,
+        223,
+        247,
+        65,
+        190,
+        150
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "options_account",
+          "writable": true
+        },
+        {
+          "name": "order_account",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  111,
+                  114,
+                  100,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "payer"
+              },
+              {
+                "kind": "account",
+                "path": "options_account"
+              },
+              {
+                "kind": "arg",
+                "path": "seeds_info"
+              }
+            ]
+          }
+        },
+        {
+          "name": "user_ata",
+          "writable": true
+        },
+        {
+          "name": "vault_ata",
+          "writable": true
+        },
+        {
+          "name": "fee_ata",
+          "writable": true
+        },
+        {
+          "name": "vault_authority",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  97,
+                  117,
+                  108,
+                  116,
+                  95,
+                  97,
+                  117,
+                  116,
+                  104,
+                  111,
+                  114,
+                  105,
+                  116,
+                  121
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "settlement_mint"
+        },
+        {
+          "name": "system_config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  121,
+                  115,
+                  116,
+                  101,
+                  109,
+                  95,
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "token_program"
+        },
+        {
+          "name": "instructions_sysvar",
+          "address": "Sysvar1nstructions1111111111111111111111111"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "order_amount",
+          "type": "u64"
+        },
+        {
+          "name": "seeds_info",
+          "type": "u64"
+        },
+        {
+          "name": "order_type",
+          "type": {
+            "defined": {
+              "name": "OrderType"
+            }
+          }
+        },
+        {
+          "name": "signed_price_proof",
+          "type": {
+            "defined": {
+              "name": "SignedPriceProof"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "close_options_pda",
+      "discriminator": [
+        247,
+        10,
+        97,
+        70,
+        11,
+        0,
+        21,
+        48
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "options_account",
+          "writable": true
+        },
+        {
+          "name": "system_config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  121,
+                  115,
+                  116,
+                  101,
+                  109,
+                  95,
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "close_user_options_order_pda",
+      "discriminator": [
+        121,
+        187,
+        196,
+        176,
+        73,
+        179,
+        213,
+        130
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "order_account",
+          "writable": true
+        },
+        {
+          "name": "system_config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  121,
+                  115,
+                  116,
+                  101,
+                  109,
+                  95,
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "commission",
+      "discriminator": [
+        101,
+        173,
+        16,
+        191,
+        57,
+        10,
+        139,
+        186
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "user_commission",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  117,
+                  115,
+                  101,
+                  114,
+                  95,
+                  99,
+                  111,
+                  109,
+                  109,
+                  105,
+                  115,
+                  115,
+                  105,
+                  111,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "payer"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  121,
+                  115,
+                  116,
+                  101,
+                  109,
+                  95,
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "user_ata",
+          "writable": true
+        },
+        {
+          "name": "vault_ata",
+          "writable": true
+        },
+        {
+          "name": "vault_authority",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  97,
+                  117,
+                  108,
+                  116,
+                  95,
+                  97,
+                  117,
+                  116,
+                  104,
+                  111,
+                  114,
+                  105,
+                  116,
+                  121
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "settlement_mint"
+        },
+        {
+          "name": "token_program"
+        },
+        {
+          "name": "instructions_sysvar",
+          "address": "Sysvar1nstructions1111111111111111111111111"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "signed_commission_proof",
+          "type": {
+            "defined": {
+              "name": "SignedCommissionProof"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "create_options",
+      "discriminator": [
+        246,
+        65,
+        69,
+        23,
+        142,
+        89,
+        6,
+        151
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "options_account",
+          "writable": true
+        },
+        {
+          "name": "vault_ata",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "account",
+                "path": "vault_authority"
+              },
+              {
+                "kind": "const",
+                "value": [
+                  6,
+                  221,
+                  246,
+                  225,
+                  215,
+                  101,
+                  161,
+                  147,
+                  217,
+                  203,
+                  225,
+                  70,
+                  206,
+                  235,
+                  121,
+                  172,
+                  28,
+                  180,
+                  133,
+                  237,
+                  95,
+                  91,
+                  55,
+                  145,
+                  58,
+                  140,
+                  245,
+                  133,
+                  126,
+                  255,
+                  0,
+                  169
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "settlement_mint"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                140,
+                151,
+                37,
+                143,
+                78,
+                36,
+                137,
+                241,
+                187,
+                61,
+                16,
+                41,
+                20,
+                142,
+                13,
+                131,
+                11,
+                90,
+                19,
+                153,
+                218,
+                255,
+                16,
+                132,
+                4,
+                142,
+                123,
+                216,
+                219,
+                233,
+                248,
+                89
+              ]
+            }
+          }
+        },
+        {
+          "name": "vault_authority",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  97,
+                  117,
+                  108,
+                  116,
+                  95,
+                  97,
+                  117,
+                  116,
+                  104,
+                  111,
+                  114,
+                  105,
+                  116,
+                  121
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "settlement_mint"
+        },
+        {
+          "name": "system_config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  121,
+                  115,
+                  116,
+                  101,
+                  109,
+                  95,
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "token_program"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "associated_token_program",
+          "address": "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL"
+        }
+      ],
+      "args": [
+        {
+          "name": "options",
+          "type": {
+            "defined": {
+              "name": "Options"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "exercise_options_with_price_proof",
+      "discriminator": [
+        220,
+        242,
+        211,
+        188,
+        41,
+        146,
+        146,
+        198
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "options_account",
+          "writable": true
+        },
+        {
+          "name": "order_account",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  111,
+                  114,
+                  100,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "payer"
+              },
+              {
+                "kind": "account",
+                "path": "options_account"
+              },
+              {
+                "kind": "account",
+                "path": "order_account.seeds_info",
+                "account": "OptionsOrder"
+              }
+            ]
+          }
+        },
+        {
+          "name": "user_ata",
+          "writable": true
+        },
+        {
+          "name": "vault_ata",
+          "writable": true
+        },
+        {
+          "name": "vault_authority",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  97,
+                  117,
+                  108,
+                  116,
+                  95,
+                  97,
+                  117,
+                  116,
+                  104,
+                  111,
+                  114,
+                  105,
+                  116,
+                  121
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "settlement_mint"
+        },
+        {
+          "name": "fee_ata",
+          "writable": true
+        },
+        {
+          "name": "system_config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  121,
+                  115,
+                  116,
+                  101,
+                  109,
+                  95,
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "token_program"
+        },
+        {
+          "name": "instructions_sysvar",
+          "address": "Sysvar1nstructions1111111111111111111111111"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "signed_price_proof",
+          "type": {
+            "defined": {
+              "name": "SignedPriceProof"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "freeze_order",
+      "discriminator": [
+        192,
+        72,
+        183,
+        58,
+        49,
+        146,
+        214,
+        224
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "order_account",
+          "writable": true
+        },
+        {
+          "name": "system_config",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  121,
+                  115,
+                  116,
+                  101,
+                  109,
+                  95,
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "frozen",
+          "type": "bool"
+        }
+      ]
+    },
+    {
+      "name": "initialize",
+      "discriminator": [
+        175,
+        175,
+        109,
+        31,
+        13,
+        152,
+        155,
+        237
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "system_config",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  121,
+                  115,
+                  116,
+                  101,
+                  109,
+                  95,
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "config",
+          "type": {
+            "defined": {
+              "name": "SystemConfig"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "system_setting",
+      "discriminator": [
+        215,
+        145,
+        253,
+        41,
+        29,
+        35,
+        152,
+        225
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "system_config",
+          "writable": true
+        }
+      ],
+      "args": [
+        {
+          "name": "config",
+          "type": {
+            "defined": {
+              "name": "SystemConfig"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "update_options",
+      "discriminator": [
+        94,
+        48,
+        95,
+        141,
+        250,
+        137,
+        145,
+        77
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "options_account",
+          "writable": true
+        },
+        {
+          "name": "system_config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  121,
+                  115,
+                  116,
+                  101,
+                  109,
+                  95,
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "call_premium_rate",
+          "type": "u16"
+        },
+        {
+          "name": "put_premium_rate",
+          "type": "u16"
+        },
+        {
+          "name": "buy_fee_rate",
+          "type": "u16"
+        },
+        {
+          "name": "sell_fee_rate",
+          "type": "u16"
+        },
+        {
+          "name": "early_close_time",
+          "type": "u64"
+        },
+        {
+          "name": "min_order_amount",
+          "type": "u64"
+        },
+        {
+          "name": "max_order_amount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "update_options_active",
+      "discriminator": [
+        93,
+        42,
+        90,
+        59,
+        86,
+        246,
+        20,
+        82
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "options_account",
+          "writable": true
+        },
+        {
+          "name": "system_config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  121,
+                  115,
+                  116,
+                  101,
+                  109,
+                  95,
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "is_active",
+          "type": "bool"
+        }
+      ]
+    },
+    {
+      "name": "withdraw_funds",
+      "discriminator": [
+        241,
+        36,
+        29,
+        111,
+        208,
+        31,
+        104,
+        217
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "vault_ata",
+          "writable": true
+        },
+        {
+          "name": "vault_authority",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  97,
+                  117,
+                  108,
+                  116,
+                  95,
+                  97,
+                  117,
+                  116,
+                  104,
+                  111,
+                  114,
+                  105,
+                  116,
+                  121
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "settlement_mint"
+        },
+        {
+          "name": "receiver",
+          "writable": true
+        },
+        {
+          "name": "system_config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  121,
+                  115,
+                  116,
+                  101,
+                  109,
+                  95,
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "token_program"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "Options",
+      "discriminator": [
+        254,
+        126,
+        48,
+        111,
+        144,
+        193,
+        246,
+        230
+      ]
+    },
+    {
+      "name": "OptionsOrder",
+      "discriminator": [
+        173,
+        64,
+        212,
+        91,
+        68,
+        126,
+        94,
+        46
+      ]
+    },
+    {
+      "name": "SystemConfig",
+      "discriminator": [
+        218,
+        150,
+        16,
+        126,
+        102,
+        185,
+        75,
+        1
+      ]
+    },
+    {
+      "name": "UserCommission",
+      "discriminator": [
+        198,
+        102,
+        98,
+        255,
+        33,
+        212,
+        233,
+        156
+      ]
+    }
+  ],
+  "events": [
+    {
+      "name": "CommissionWithdrawn",
+      "discriminator": [
+        254,
+        232,
+        110,
+        152,
+        180,
+        119,
+        151,
+        159
+      ]
+    },
+    {
+      "name": "CreateOptionsEvent",
+      "discriminator": [
+        178,
+        28,
+        200,
+        214,
+        27,
+        158,
+        182,
+        178
+      ]
+    },
+    {
+      "name": "ExerciseEvent",
+      "discriminator": [
+        211,
+        30,
+        160,
+        10,
+        13,
+        183,
+        23,
+        129
+      ]
+    },
+    {
+      "name": "ExerciseEventWithProof",
+      "discriminator": [
+        114,
+        177,
+        182,
+        202,
+        227,
+        209,
+        56,
+        16
+      ]
+    },
+    {
+      "name": "FreezeOrderEvent",
+      "discriminator": [
+        31,
+        253,
+        211,
+        50,
+        142,
+        8,
+        23,
+        194
+      ]
+    },
+    {
+      "name": "OrderEvent",
+      "discriminator": [
+        209,
+        51,
+        146,
+        206,
+        88,
+        127,
+        112,
+        69
+      ]
+    },
+    {
+      "name": "SystemSettingEvent",
+      "discriminator": [
+        150,
+        195,
+        222,
+        156,
+        211,
+        140,
+        174,
+        120
+      ]
+    },
+    {
+      "name": "TransferEvent",
+      "discriminator": [
+        100,
+        10,
+        46,
+        113,
+        8,
+        28,
+        179,
+        125
+      ]
+    },
+    {
+      "name": "UpdateOptionsActiveEvent",
+      "discriminator": [
+        156,
+        149,
+        94,
+        205,
+        253,
+        117,
+        116,
+        32
+      ]
+    },
+    {
+      "name": "UpdateOptionsEvent",
+      "discriminator": [
+        216,
+        178,
+        170,
+        159,
+        18,
+        33,
+        77,
+        241
+      ]
+    },
+    {
+      "name": "WithdrawFundsEvent",
+      "discriminator": [
+        58,
+        194,
+        121,
+        69,
+        49,
+        139,
+        53,
+        200
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "InvalidNonce",
+      "msg": "Invalid nonce"
+    },
+    {
+      "code": 6001,
+      "name": "InvalidUserWallet",
+      "msg": "Invalid user wallet"
+    },
+    {
+      "code": 6002,
+      "name": "InvalidCommissionAmount",
+      "msg": "Invalid commission amount"
+    }
+  ],
+  "types": [
+    {
+      "name": "CommissionWithdrawn",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "user_wallet",
+            "type": "pubkey"
+          },
+          {
+            "name": "total_withdrawn",
+            "type": "u64"
+          },
+          {
+            "name": "request_id",
+            "type": {
+              "array": [
+                "u8",
+                36
+              ]
+            }
+          },
+          {
+            "name": "commission_amount",
+            "type": "u64"
+          },
+          {
+            "name": "timestamp",
+            "type": "u64"
+          },
+          {
+            "name": "nonce",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "CreateOptionsEvent",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "options",
+            "type": {
+              "defined": {
+                "name": "Options"
+              }
+            }
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ExerciseEvent",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "order",
+            "type": {
+              "defined": {
+                "name": "OptionsOrder"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "ExerciseEventWithProof",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "order",
+            "type": {
+              "defined": {
+                "name": "OptionsOrder"
+              }
+            }
+          },
+          {
+            "name": "proof",
+            "type": {
+              "defined": {
+                "name": "SignedPriceProof"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "FreezeOrderEvent",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "order_account",
+            "type": "pubkey"
+          },
+          {
+            "name": "frozen",
+            "type": "bool"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Options",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "symbol",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "product_symbol",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "product_type",
+            "type": {
+              "defined": {
+                "name": "ProductType"
+              }
+            }
+          },
+          {
+            "name": "options_id",
+            "type": "pubkey"
+          },
+          {
+            "name": "seeds_info",
+            "type": "u64"
+          },
+          {
+            "name": "duration",
+            "type": "u64"
+          },
+          {
+            "name": "call_premium_rate",
+            "type": "u16"
+          },
+          {
+            "name": "put_premium_rate",
+            "type": "u16"
+          },
+          {
+            "name": "buy_fee_rate",
+            "type": "u16"
+          },
+          {
+            "name": "sell_fee_rate",
+            "type": "u16"
+          },
+          {
+            "name": "min_order_amount",
+            "type": "u64"
+          },
+          {
+            "name": "max_order_amount",
+            "type": "u64"
+          },
+          {
+            "name": "oracle_account",
+            "type": "pubkey"
+          },
+          {
+            "name": "feed_id",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "is_active",
+            "type": "bool"
+          },
+          {
+            "name": "created_at",
+            "type": "u64"
+          },
+          {
+            "name": "early_close_time",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "OptionsOrder",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "options_id",
+            "type": "pubkey"
+          },
+          {
+            "name": "seeds_info",
+            "type": "u64"
+          },
+          {
+            "name": "user_wallet",
+            "type": "pubkey"
+          },
+          {
+            "name": "order_id",
+            "type": "pubkey"
+          },
+          {
+            "name": "order_price",
+            "type": "u64"
+          },
+          {
+            "name": "order_amount",
+            "type": "u64"
+          },
+          {
+            "name": "buy_fee",
+            "type": "u64"
+          },
+          {
+            "name": "sell_fee",
+            "type": "u64"
+          },
+          {
+            "name": "buy_fee_rate",
+            "type": "u16"
+          },
+          {
+            "name": "sell_fee_rate",
+            "type": "u16"
+          },
+          {
+            "name": "order_type",
+            "type": {
+              "defined": {
+                "name": "OrderType"
+              }
+            }
+          },
+          {
+            "name": "strike_price",
+            "type": "u64"
+          },
+          {
+            "name": "strike_price_time",
+            "type": "u64"
+          },
+          {
+            "name": "premium_rate",
+            "type": "u16"
+          },
+          {
+            "name": "created_at",
+            "type": "u64"
+          },
+          {
+            "name": "exercise_time_estimate",
+            "type": "u64"
+          },
+          {
+            "name": "exercise_time",
+            "type": "u64"
+          },
+          {
+            "name": "early_close_time",
+            "type": "u64"
+          },
+          {
+            "name": "is_exercise",
+            "type": "bool"
+          },
+          {
+            "name": "is_profit",
+            "type": "bool"
+          },
+          {
+            "name": "profit_amount",
+            "type": "u64"
+          },
+          {
+            "name": "frozen",
+            "type": "bool"
+          }
+        ]
+      }
+    },
+    {
+      "name": "OrderEvent",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "order",
+            "type": {
+              "defined": {
+                "name": "OptionsOrder"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "OrderType",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Call"
+          },
+          {
+            "name": "Put"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ProductType",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Equity"
+          },
+          {
+            "name": "Metal"
+          },
+          {
+            "name": "Crypto"
+          },
+          {
+            "name": "CryptoIndex"
+          }
+        ]
+      }
+    },
+    {
+      "name": "SignedCommissionProof",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "user_wallet",
+            "type": "pubkey"
+          },
+          {
+            "name": "request_id",
+            "type": {
+              "array": [
+                "u8",
+                36
+              ]
+            }
+          },
+          {
+            "name": "commission_amount",
+            "type": "u64"
+          },
+          {
+            "name": "timestamp",
+            "type": "u64"
+          },
+          {
+            "name": "nonce",
+            "type": "u64"
+          },
+          {
+            "name": "signature",
+            "type": {
+              "array": [
+                "u8",
+                64
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "SignedPriceProof",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "price",
+            "type": "u64"
+          },
+          {
+            "name": "timestamp",
+            "type": "u64"
+          },
+          {
+            "name": "options_account",
+            "type": "pubkey"
+          },
+          {
+            "name": "order_account",
+            "type": "pubkey"
+          },
+          {
+            "name": "signature",
+            "type": {
+              "array": [
+                "u8",
+                64
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "SystemConfig",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "initialize",
+            "type": "bool"
+          },
+          {
+            "name": "manager_address",
+            "type": "pubkey"
+          },
+          {
+            "name": "fee_account",
+            "type": "pubkey"
+          },
+          {
+            "name": "price_server_pubkey",
+            "type": "pubkey"
+          },
+          {
+            "name": "settlement_asset",
+            "type": "pubkey"
+          },
+          {
+            "name": "settlement_asset_decimals",
+            "type": "u8"
+          },
+          {
+            "name": "pause",
+            "type": "bool"
+          }
+        ]
+      }
+    },
+    {
+      "name": "SystemSettingEvent",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "system_config",
+            "type": {
+              "defined": {
+                "name": "SystemConfig"
+              }
+            }
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "TransferEvent",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "from",
+            "type": "pubkey"
+          },
+          {
+            "name": "to",
+            "type": "pubkey"
+          },
+          {
+            "name": "mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "UpdateOptionsActiveEvent",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "options_account",
+            "type": "pubkey"
+          },
+          {
+            "name": "is_active",
+            "type": "bool"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "UpdateOptionsEvent",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "options",
+            "type": {
+              "defined": {
+                "name": "Options"
+              }
+            }
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "UserCommission",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "user_wallet",
+            "type": "pubkey"
+          },
+          {
+            "name": "last_nonce",
+            "type": "u64"
+          },
+          {
+            "name": "total_withdrawn",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "WithdrawFundsEvent",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "amount",
+            "type": "u64"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    }
+  ]
+}
